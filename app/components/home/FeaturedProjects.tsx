@@ -3,7 +3,8 @@
 // src/components/home/FeaturedProjects.tsx
 import * as React from "react";
 import Image from "next/image";
-import { Github, Link as LinkIcon, X } from "lucide-react";
+import { Link as LinkIcon, X } from "lucide-react";
+import { BrandIcon } from "@/lib/brand-icons";
 import { siteConfig, mapProjectsForGrid } from "@/lib/site";
 import ProjectCard from "../projects/ProjectCard";
 import SlideOver from "../projects/SlideOver";
@@ -114,7 +115,7 @@ export default function FeaturedProjects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 hover:bg-accent hover:text-accent-foreground transition"
                   >
-                    <Github className="h-4 w-4" />
+                    <BrandIcon name="github" size={16} monochrome />
                     <span>GitHub</span>
                   </a>
                 )}

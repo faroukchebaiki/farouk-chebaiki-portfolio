@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Menu as MenuIcon, Twitter, X } from "lucide-react";
+import { Menu as MenuIcon, X } from "lucide-react";
 // Logo font (local to this component)
 import { UnifrakturMaguntia } from "next/font/google";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { siteConfig } from "@/lib/site";
+import { BrandIcon } from "@/lib/brand-icons";
 const logoFont = UnifrakturMaguntia({ weight: "400", subsets: ["latin"] });
 
 export default function Navbar() {
@@ -49,7 +50,7 @@ export default function Navbar() {
               className="hover:opacity-80 transition"
               aria-label="GitHub"
             >
-              <Github className="h-5 w-5" />
+              <BrandIcon name="github" size={20} monochrome />
             </a>
             <a
               href={siteConfig.social.twitter ?? "#"}
@@ -58,7 +59,7 @@ export default function Navbar() {
               className="hover:opacity-80 transition"
               aria-label="X"
             >
-              <Twitter className="h-5 w-5" />
+              <BrandIcon name="x" size={20} monochrome />
             </a>
           </div>
 
@@ -127,7 +128,7 @@ export default function Navbar() {
                       className="hover:opacity-80 transition"
                       aria-label="GitHub"
                     >
-                      <Github className="h-5 w-5" />
+                      <BrandIcon name="github" size={20} monochrome />
                     </a>
                     <a
                       href={siteConfig.social.twitter ?? "#"}
@@ -136,7 +137,7 @@ export default function Navbar() {
                       className="hover:opacity-80 transition"
                       aria-label="X"
                     >
-                      <Twitter className="h-5 w-5" />
+                      <BrandIcon name="x" size={20} monochrome />
                     </a>
                   </div>
                 </div>

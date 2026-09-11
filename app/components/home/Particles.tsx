@@ -124,9 +124,18 @@ export default function Particles({
     const container = containerRef.current;
     if (!container) return;
 
-    // Wrap WebGL initialization in try-catch to handle cases where WebGL is disabled (e.g. LibreWolf)
+    // Do this before constructing OGL's Renderer. OGL logs an error when it cannot
+    // acquire a context, which is expected in privacy-hardened browsers.
+    const canvas = document.createElement("canvas");
+    const contextAttributes = { alpha: true, depth: false };
+    const context =
+      canvas.getContext("webgl2", contextAttributes) ??
+      canvas.getContext("webgl", contextAttributes);
+
+    if (!context) return;
+
     try {
-      const renderer = new Renderer({ depth: false, alpha: true });
+      const renderer = new Renderer({ canvas, depth: false, alpha: true });
       const gl = renderer.gl;
 
       if (!gl) {

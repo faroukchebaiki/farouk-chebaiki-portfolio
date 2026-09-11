@@ -108,7 +108,8 @@ export default function AboutPage() {
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <h2 className="text-2xl font-semibold">Background</h2>
           <p className="mt-2 text-muted-foreground max-w-2xl">
-            A concise professional timeline covering engineering, software, and academic milestones.
+            A concise professional timeline covering engineering, software, and academic
+            milestones.
           </p>
 
           <ol className="mt-6 relative border-s border-border pl-6" aria-label="Timeline">

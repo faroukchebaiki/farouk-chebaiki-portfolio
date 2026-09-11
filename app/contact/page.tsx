@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ContactForm from "../components/contact/ContactForm";
 import { siteConfig } from "@/lib/site";
 import Link from "next/link";
-import { Mail, Twitter, Github, Linkedin } from "lucide-react";
+import { Mail } from "lucide-react";
+import { BrandIcon } from "@/lib/brand-icons";
 
 export const metadata: Metadata = {
   title: "Contact — Farouk Chebaiki",
@@ -60,7 +61,7 @@ export default function ContactPage() {
               {siteConfig.social.twitter && (
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-foreground">
-                    <Twitter className="h-4 w-4" />X / Twitter
+                    <BrandIcon name="x" size={16} monochrome />X / Twitter
                   </span>
                   <a
                     href={siteConfig.social.twitter}
@@ -75,7 +76,7 @@ export default function ContactPage() {
               {siteConfig.social.github && (
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-foreground">
-                    <Github className="h-4 w-4" />
+                    <BrandIcon name="github" size={16} monochrome />
                     GitHub
                   </span>
                   <a
@@ -91,7 +92,7 @@ export default function ContactPage() {
               {siteConfig.social.linkedin && (
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-foreground">
-                    <Linkedin className="h-4 w-4" />
+                    <BrandIcon name="linkedin" size={16} monochrome />
                     LinkedIn
                   </span>
                   <a

@@ -165,9 +165,11 @@ export const siteConfig: SiteConfig = {
         ],
       },
       {
-        title: "Master's Degree in Materials Process Engineering · Dr. Tahar Moulay University",
+        title:
+          "Master's Degree in Materials Process Engineering · Dr. Tahar Moulay University",
         period: "July 2022",
-        description: "Advanced academic training in process engineering, materials science, and optimization methods.",
+        description:
+          "Advanced academic training in process engineering, materials science, and optimization methods.",
         bullets: [
           "Thesis: Optimization of operating conditions for the extraction of Gadolinium (III) using D2EHPA and the non-ionic surfactant Triton X-114",
         ],
@@ -175,7 +177,8 @@ export const siteConfig: SiteConfig = {
       {
         title: "Bachelor's Degree in Process Engineering · Dr. Tahar Moulay University",
         period: "December 2020",
-        description: "Built a strong foundation in process systems, technical analysis, and engineering problem-solving.",
+        description:
+          "Built a strong foundation in process systems, technical analysis, and engineering problem-solving.",
         bullets: [
           "Thesis: General information and bibliographic elements on the three techniques for extracting heavy metals and rare earths",
         ],
@@ -183,7 +186,8 @@ export const siteConfig: SiteConfig = {
       {
         title: "Process Technician · Sonatrach",
         period: "March 2020",
-        description: "Supported process monitoring and operational improvement activities in a production setting.",
+        description:
+          "Supported process monitoring and operational improvement activities in a production setting.",
         bullets: [
           "Contributed to process monitoring and the development of optimization strategies",
           "Assisted with troubleshooting and operational efficiency improvements",
@@ -192,7 +196,8 @@ export const siteConfig: SiteConfig = {
       {
         title: "Baccalaureate in Mathematics · Abd El Moumen High School",
         period: "July 2017",
-        description: "Mathematics-focused secondary education that strengthened analytical and quantitative reasoning skills.",
+        description:
+          "Mathematics-focused secondary education that strengthened analytical and quantitative reasoning skills.",
       },
     ],
   },

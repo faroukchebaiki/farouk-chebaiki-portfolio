@@ -15,7 +15,15 @@ type DevToArticleFull = {
   published_timestamp: string;
   readable_publish_date: string;
   tags: string;
+  user: {
+    username: string;
+  };
 };
+
+function isConfiguredAuthor(article: DevToArticleFull) {
+  const username = siteConfig.devtoUsername?.trim().toLowerCase();
+  return Boolean(username && article.user.username.toLowerCase() === username);
+}
 
 export async function generateMetadata({
   params,
@@ -29,6 +37,7 @@ export async function generateMetadata({
     });
     if (!res.ok) throw new Error("not found");
     const data: DevToArticleFull = await res.json();
+    if (!isConfiguredAuthor(data)) throw new Error("not found");
     return {
       title: `${data.title} — Blog`,
       description: data.description || "Article from DEV.to",
@@ -71,6 +80,16 @@ export default async function ArticlePage({
     );
   }
   const data: DevToArticleFull = await res.json();
+  if (!isConfiguredAuthor(data)) {
+    return (
+      <main className="container mx-auto px-4 sm:px-6 py-10">
+        <p className="text-muted-foreground">Article not found.</p>
+        <Link href="/blog" className="mt-4 inline-block underline underline-offset-4">
+          ← Back to blog
+        </Link>
+      </main>
+    );
+  }
   const year = new Date(data.published_timestamp).getFullYear();
   const dateWithYear = `${data.readable_publish_date}, ${year}`;
 

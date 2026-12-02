@@ -1,5 +1,4 @@
-Farouk Chebaiki — Portfolio (Next.js)
-====================================
+# Farouk Chebaiki — Portfolio (Next.js)
 
 Clean, fast, and accessible developer portfolio built with Next.js 16 (App Router), React 19, Tailwind CSS v4, and TypeScript. Includes projects, an About page with a contributions heatmap, a DEV.to-powered blog, and a contact form powered by Resend.
 
@@ -7,6 +6,7 @@ Clean, fast, and accessible developer portfolio built with Next.js 16 (App Route
 - License: MIT
 
 Features
+
 - App Router with per‑page SEO metadata, OG/Twitter cards, sitemap and robots
 - Fully responsive UI, light/dark theme via next-themes and CSS tokens
 - Projects grid with featured project, slide‑over detail view, and badges
@@ -17,12 +17,14 @@ Features
 - Analytics via @vercel/analytics and performance via @vercel/speed-insights
 
 Stack
+
 - Next.js 16 (Turbopack), React 19, TypeScript
 - Tailwind CSS v4 + CSS variables theme in `app/globals.css`
 - lucide-react icons, Radix UI primitives (popover), class-variance-authority
 - Biome for linting/formatting
 
 Project Structure
+
 - `app/`: routes and page layouts (App Router)
   - `/` home: Hero, FeaturedProjects, LatestPosts, TechStack, ContactStrip
   - `/about`: intro, timeline, and GitHub contributions heatmap
@@ -37,10 +39,12 @@ Project Structure
 - `next.config.ts`: image domains and Next.js settings
 
 Quick Start
-1) Prereqs
+
+1. Prereqs
+
 - Node.js 22+. Package manager: npm, pnpm, or yarn.
 
-2) Install & run
+2. Install & run
 ```bash
 # install deps
 npm i # or: pnpm i / yarn
@@ -53,6 +57,7 @@ npm run build && npm run start
 ```
 
 Configuration (Edit These First)
+
 - `lib/site.ts`: update everything under `siteConfig`.
   - `brandName`, `email`, `social` links
   - `hero` heading/subheading/profile image
@@ -70,11 +75,13 @@ Configuration (Edit These First)
   - Tailwind v4 maps tokens via `@theme inline`. Change colors once, classes update everywhere.
 
 Blog (DEV.to Integration)
+
 - Set your DEV.to username in `lib/site.ts` → `devtoUsername`.
 - The blog list fetches from `https://dev.to/api/articles` and supports infinite scroll.
 - Desktop opens `/blog/[id]` pages; mobile uses a slide‑over reader.
 
 Contact Form (Resend)
+
 - API route: `app/api/contact/route.ts`.
 - Required environment variables (set locally and in your host, e.g., Vercel):
   - `RESEND_API_KEY` — your Resend API key
@@ -83,6 +90,7 @@ Contact Form (Resend)
 - Behavior: validates fields, honeypot to deter bots, sends both text and HTML.
 
 Developer Tips (for Junior Contributors)
+
 - Client vs Server Components
   - If a component uses state, effects, `window`, or browser‑only libraries, add `"use client"` at the top.
   - The DEV.to blog list and contributions heatmap are client components.
@@ -106,12 +114,14 @@ npm run format  # biome format --write
 ```
 
 Deploy (Vercel Recommended)
-1) Push to GitHub.
-2) Import the repo in Vercel.
-3) Add environment variables for the contact form.
-4) Set a production domain (optional). Vercel will provide preview URLs for PRs.
+
+1. Push to GitHub.
+2. Import the repo in Vercel.
+3. Add environment variables for the contact form.
+4. Set a production domain (optional). Vercel will provide preview URLs for PRs.
 
 Troubleshooting
+
 - Icons not showing on About/Tech Stack
   - Prefer `<img src="https://cdn.simpleicons.org/..." />`. For `<Image />` + external SVGs you must set `images.dangerouslyAllowSVG: true` and a strict CSP.
 
@@ -125,10 +135,12 @@ Troubleshooting
   - Ensure `RESEND_API_KEY`, `RESEND_FROM`, and `RESEND_TO` are set in your environment or Vercel project settings.
 
 Contributing
+
 - Issues: please file clear, reproducible reports.
 - PRs: fork → feature branch → small, focused changes.
 - Before pushing: run `npm run lint` and `npm run format`.
 - For UI changes, attach screenshots (light/dark) when possible.
 
 License
+
 - MIT © 2025 Farouk Chebaiki — see `LICENSE` for details.

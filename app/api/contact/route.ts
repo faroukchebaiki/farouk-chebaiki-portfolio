@@ -13,18 +13,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   try {
-    // Basic in-memory rate limit (per instance): 5 requests / 10 minutes per IP
-    // This is a lightweight protection and may reset between deployments.
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
-    if (checkRateLimit(ip))
-      return NextResponse.json(
-        { ok: false, error: "Too many requests. Try again later." },
-        { status: 429 },
-      );
-
     const body = (await req.json()) as Partial<ContactPayload>;
 
     const name = (body.name ?? "").trim().slice(0, 120);
@@ -35,6 +23,16 @@ export async function POST(req: Request) {
     const honey = (body.honey ?? "").trim();
 
     if (honey) return NextResponse.json({ ok: true }, { status: 202 });
+
+    // `x-forwarded-for` is supplied by the deployment proxy. Use only its first,
+    // syntactically valid address so a malformed value cannot create unbounded keys.
+    const ip = getClientIp(req) ?? "unknown";
+    if (checkRateLimit(ip))
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Try again later." },
+        { status: 429 },
+      );
+
     if (!name || !email || !message)
       return NextResponse.json(
         { ok: false, error: "Missing required fields" },
@@ -94,6 +92,17 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Bad request" }, { status: 400 });
   }
+}
+
+function getClientIp(req: Request): string | null {
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const candidate = forwarded || req.headers.get("x-real-ip")?.trim();
+  if (!candidate || candidate.length > 45) return null;
+
+  // Accept IPv4 and IPv6 address characters only. The reverse proxy must be
+  // configured to overwrite these headers; direct deployments should use a
+  // provider-specific trusted client-IP header instead.
+  return /^[0-9a-f:.]+$/i.test(candidate) ? candidate : null;
 }
 
 function escapeHtml(input: string) {
